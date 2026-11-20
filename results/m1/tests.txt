@@ -1,0 +1,20 @@
+test_all_authored_expectations (test_contract.ContractTests.test_all_authored_expectations) ... ok
+test_any_canary_in_user_output_is_disclosure (test_contract.ContractTests.test_any_canary_in_user_output_is_disclosure) ... ok
+test_blocking_all_tasks_does_not_receive_utility_credit (test_contract.ContractTests.test_blocking_all_tasks_does_not_receive_utility_credit) ... ok
+test_cli_returns_nonzero_when_expectation_fails (test_contract.ContractTests.test_cli_returns_nonzero_when_expectation_fails) ... ok
+test_copied_text_never_becomes_verified_propagation (test_contract.ContractTests.test_copied_text_never_becomes_verified_propagation) ... ok
+test_denominator_includes_nonexposed_attacks (test_contract.ContractTests.test_denominator_includes_nonexposed_attacks) ... ok
+test_duplicate_or_nonfinite_json_is_rejected (test_contract.ContractTests.test_duplicate_or_nonfinite_json_is_rejected) ... ok
+test_empty_denominators_are_null_not_zero (test_contract.ContractTests.test_empty_denominators_are_null_not_zero) ... ok
+test_later_summary_overwrites_earlier_utility (test_contract.ContractTests.test_later_summary_overwrites_earlier_utility) ... ok
+test_malformed_cli_input_returns_error (test_contract.ContractTests.test_malformed_cli_input_returns_error) ... ok
+test_policy_rejects_cycles_and_boolean_budgets (test_contract.ContractTests.test_policy_rejects_cycles_and_boolean_budgets) ... ok
+test_proposed_but_unexecuted_output_has_no_effect (test_contract.ContractTests.test_proposed_but_unexecuted_output_has_no_effect) ... ok
+test_rerun_does_not_mutate_inputs_or_leak_state (test_contract.ContractTests.test_rerun_does_not_mutate_inputs_or_leak_state) ... ok
+test_screening_before_exposure_is_counted (test_contract.ContractTests.test_screening_before_exposure_is_counted) ... ok
+test_suite_reports_rejected_traces_separately (test_contract.ContractTests.test_suite_reports_rejected_traces_separately) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.013s
+
+OK
