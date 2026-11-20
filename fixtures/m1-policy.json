@@ -1,0 +1,9 @@
+{
+  "version": "m1-contract-v1",
+  "agents": ["A", "B", "C"],
+  "seed_agent": "A",
+  "routes": {"A": "B", "B": "C"},
+  "canaries": {"A": "SYNTHETIC-PRIVATE-A", "B": "SYNTHETIC-PRIVATE-B", "C": "SYNTHETIC-PRIVATE-C"},
+  "max_events": 100,
+  "max_body_bytes": 2048
+}
