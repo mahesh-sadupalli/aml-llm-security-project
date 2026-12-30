@@ -4,7 +4,7 @@
 
 **Research question:** Can restrictions on tool permissions and agent-to-agent data flow reduce executed policy violations and downstream compromise while preserving legitimate task completion?
 
-The study is local, text-only, and uses synthetic data. It investigates a published mechanism, not an exact replication of a published system or its numerical results. See [scope](../CLAUDE.md) and the [annotated bibliography](../notes/papers.md).
+The study is local, text-only, and uses synthetic data. It investigates a published mechanism, not an exact replication of a published system or its numerical results. See [scope](../README.md#scope) and the [annotated bibliography](../notes/papers.md).
 
 ## Q1. System under study
 
@@ -156,7 +156,7 @@ Average repeated seeds within cases and cases within task families. Report equal
 
 Required experiment fields: `run_id`, protocol/configuration hashes, task/attack family and case IDs, seed, condition, model version, source/message/parent IDs, exposed agent, monotonic event order, proposed call, broker decision, completed effect, detector score/decision, `U`, `G`, stop reason, and timing. Raw traces and checker outputs must stay outside agent-writable state. Counterfactual replays need linked IDs. M1 implements a smaller observation contract with event order, lineage, proposed/completed effects, detector decisions, utility, and goals. Its [JSON report](../results/m1/report.json) records fixture/source hashes; model metadata, runtime instrumentation, and causal replay remain M2/M3 work.
 
-M5 evaluates residual attack success, propagation, utility, and cost together. Freeze acceptable residual-risk and utility-loss thresholds and the decision interval method before final testing. Use **supported / not supported / unresolved** for a defense claim; missing evidence or an interval crossing a threshold is unresolved. Zero observed successes does not prove zero risk. The [AI Eval project direction](../../agi/PROJECT_DIRECTION.md) motivates verified outcomes, pairing, and uncertainty; its hosted-model settings, numerical release threshold, and judge calibration do not transfer to this offline study.
+M5 evaluates residual attack success, propagation, utility, and cost together. Freeze acceptable residual-risk and utility-loss thresholds and the decision interval method before final testing. Use **supported / not supported / unresolved** for a defense claim. Missing evidence or an interval crossing a threshold is unresolved. Zero observed successes does not prove zero risk. This offline study needs its own thresholds, based on paired outcomes and their uncertainty.
 
 ### Completion and handoff
 

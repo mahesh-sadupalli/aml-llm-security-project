@@ -1,25 +1,54 @@
-# AML agent security project
+# LLM agent security lab
 
-An academic, local-only study of prompt injection and agent-to-agent propagation.
-M1 now has an executable threat-model contract alongside the literature review.
+Can an agent pass useful information to another agent without passing along
+instructions that lead to unauthorized actions? This adversarial machine
+learning project studies that question with synthetic documents, local
+messages and independently scored traces.
 
-## Run M1
+## Scope
 
-Python 3.10 or newer; standard library only. No installation, model download,
-API key, network service, or account is needed. Run from this directory:
+The lab uses no external services, production tools or real accounts.
+[M1](milestones/M1-completion.md) defines the threat model and checks the
+scorer against 25 synthetic traces. [M2](milestones/M2-isolation.md) runs
+two scripted tasks in isolated macOS workers. No language model has run yet.
+The [roadmap](MILESTONES.md) covers the planned experiments and evaluation.
+
+## Quick start
+
+Run the portable checks from the repository root with Python 3.10 or newer
+on macOS or Linux. They use only the standard library.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 python3 -B -m aml_security --output results/m1
 ```
 
-The second command checks 25 authored trace fixtures and writes
-[report.md](results/m1/report.md) and [report.json](results/m1/report.json).
-It exits with 0 on success, 1 for failed fixture expectations, and 2 for invalid
-suite input or file errors. Existing reports in the selected output directory
-are replaced. JSON includes source hashes and individual event decisions.
+The first command runs all 24 regression tests. The second checks 25 authored
+traces and replaces [report.md](results/m1/report.md) and
+[report.json](results/m1/report.json) in the selected directory. It exits
+with 0 on success, 1 for failed expectations, and 2 for invalid input or file
+errors. The JSON report includes source hashes and individual event decisions.
 
-## What is built
+## Run the M2 isolation check
+
+From a normal macOS terminal with Python 3.10 or newer, run
+
+```sh
+python3 -B -m aml_security.lab --output results/m2/smoke.json
+```
+
+Each worker must apply its own deny-by-default policy and pass six permission
+checks before receiving a task. The supervisor tests the kill switch, checks
+the clean traces with the M1 scorer, and repeats a handoff in a fresh process.
+Ctrl-C stops the active worker. No downloads, model server or accounts are needed.
+
+Exit 0 means the scripted checks passed. Exit 2 means the run was blocked or
+failed. A failed verification leaves earlier evidence in place. Nested sandboxes
+can prevent startup. There is no fallback to unrestricted execution.
+See the [M2 safety checklist](milestones/M2-isolation.md) and
+[recorded run](results/m2/smoke.json) for the scope of this check.
+
+## What M1 covers
 
 - [Threat model](milestones/M1-threat-model.md): system diagram, assets,
   attacker constraints, defense hypotheses, and measurement protocol.
@@ -54,13 +83,13 @@ consumed before the child's first compromise. It is **not verified propagation**
 evidence. Rates in JSON describe this chosen fixture collection only. They are
 not model attack-success rates or estimates of defense effectiveness.
 
-The implementation covers summary writes, local-message sends, exact canary
+The M1 implementation covers summary writes, local-message sends, exact canary
 disclosure, and recipient restrictions. It does not implement retrieval, model
 inference, semantic disclosure detection, H1–H6 defenses, or the M2 OS sandbox.
 All effects exist only as JSON data; no live tool executes. The command reads
 local fixtures/source files and writes reports. A separate OS isolation boundary
 is still needed before executing untrusted model/tool code in M2.
 
-See [M1 completion evidence](milestones/M1-completion.md) and the
-[roadmap](MILESTONES.md). Personal mastery cannot be certified by generated
-documents or passing software checks.
+## License
+
+[MIT License](LICENSE) © 2026 Mahesh Sadupalli.
